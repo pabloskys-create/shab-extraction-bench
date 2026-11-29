@@ -28,7 +28,14 @@ PROVENANCE_KEYS = {"gold_sha256", "evaluator_git_commit", "evaluator_git_dirty"}
 
 
 def run_ids() -> list[str]:
-    return sorted(p.name for p in (ROOT / "runs").iterdir() if p.is_dir() and (ROOT / "results" / p.name).is_dir())
+    """Committed runs only: a raw/ folder with saved responses and a matching results/ folder.
+
+    Skips local working folders such as runs/scratch/ (git-ignored, no raw/ of its own).
+    """
+    return sorted(
+        p.name for p in (ROOT / "runs").iterdir()
+        if p.is_dir() and p.name != "scratch" and (p / "raw").is_dir() and (ROOT / "results" / p.name).is_dir()
+    )
 
 
 def rescore(run_id: str) -> None:
