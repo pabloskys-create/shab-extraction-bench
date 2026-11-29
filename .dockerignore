@@ -1,4 +1,4 @@
-.git
+# .git is kept on purpose: the evaluator records the git commit of every run.
 .venv
 **/__pycache__
 .pytest_cache

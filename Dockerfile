@@ -9,8 +9,14 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PIP_NO_CACHE_DIR=1
 
+# git is needed: every evaluation records the evaluator's commit, and some tests create a git repo.
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends git \
+    && rm -rf /var/lib/apt/lists/*
+
 WORKDIR /app
 
+# Dependencies first, so this layer is cached when only the code changes.
 RUN pip install "pytest>=8.0" "openai>=1.0"
 
 COPY . .

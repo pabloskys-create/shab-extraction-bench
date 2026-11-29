@@ -39,3 +39,14 @@ jobs:
         run: pip install "openai>=1.0"
       - name: Re-score every run (no API calls) and check the metrics match
         run: python -m src.check_reproduction
+
+  docker:
+    name: Build the Docker image and run tests + reproduction check inside it
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image
+        run: docker build -t shab-bench .
+      - name: Run container (tests + reproduction check)
+        run: docker run --rm shab-bench
