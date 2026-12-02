@@ -157,7 +157,7 @@ holdout key metric changed.
 - 50 holdout notices from one canton (AG); the top of the ranking is saturated.
 - Cost and latency count only the final attempt per notice: lower bounds.
 - Clopper–Pearson intervals treat fields as independent, but fields within a notice are correlated, so they are too narrow; the bootstrap resamples whole notices.
-- 12 paired comparisons, not corrected for multiple comparisons.
+- 12 paired comparisons. With a Bonferroni correction (alpha = 0.05/12) the holdout haiku − gemini comprehension difference stays above zero [0.0096, 0.2689], as does the dev haiku − gemini global accuracy difference [0.0017, 0.0121]; the dev haiku − gemini comprehension [0.0000, 0.1302], dev sol − luna global accuracy [−0.0006, 0.0064] and holdout haiku − gemini global accuracy [0.0000, 0.0291] differences no longer clearly exclude zero.
 - Open-weight results depend on the serving provider.
 - Proprietary models were not pinned to a provider and used OpenRouter's default routing; the serving provider is recorded in each raw response (e.g. the holdout gpt-6.1-sol run was served by Azure on 18 of 50 notices and by OpenAI on the rest).
 - Cells where the audit models disagree without a 3-model consensus were audited only by the rule sweep.
