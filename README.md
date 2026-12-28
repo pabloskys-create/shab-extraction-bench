@@ -262,5 +262,3 @@ direction. I reviewed and verified every result before publishing it.
 ## Author
 
 Pablo — Data Science and Engineering student, Universidad de Murcia (Erasmus at THI Ingolstadt).
-
-I run the same kind of measurement on other document types as a fixed-price service: https://pabloskys-create.github.io
